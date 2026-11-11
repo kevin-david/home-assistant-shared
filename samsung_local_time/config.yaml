@@ -1,0 +1,19 @@
+name: Samsung Local Time
+version: "0.1.0"
+slug: samsung_local_time
+description: Local HTTP connectivity and time response for tested Samsung appliances
+arch:
+  - amd64
+startup: services
+boot: auto
+init: true
+ports:
+  18080/tcp: 18080
+ports_description:
+  18080/tcp: Local Samsung HTTP responder
+watchdog: "http://[HOST]:[PORT:18080]/health"
+options:
+  allowed_clients: []
+schema:
+  allowed_clients:
+    - str
